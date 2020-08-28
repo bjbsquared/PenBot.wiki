@@ -44,8 +44,10 @@ Starting with Marlin 2.0.5.3 from the [Github](https://github.com/MarlinFirmware
 # Servo
 
 ## Servo command
-```
+```gcode
+G4 P50; Needed to finish previous commands before servo
 M280 P0 S<servoAngle>
+G4 P50;; Needed for servo settling time
 ```
 ## Enable Servo
 ```C++
@@ -171,4 +173,10 @@ I want the same direction as my Prusa 3D printer
   #define USER_GCODE_3 "M280 P0 S0"
 
 #endif
+```
+# Bezier Curves Enabled
+// Support for G5 with XYZE destination and IJPQ offsets. Requires ~2666 bytes.
+
+```C++
+#define BEZIER_CURVE_SUPPORT
 ```
